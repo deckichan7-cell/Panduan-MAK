@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panduan Input Kode MAK — BPODT</title>
+  <meta name="description" content="Panduan ringkas dan praktis untuk input Kode Mata Anggaran Kegiatan (MAK) yang sesuai di lingkungan BPODT." />
+  <style>
+    :root{
+      --primary:#1f4b82; /* Biru BPODT (resmi) */
+      --ink:#0f172a;     /* Teks utama */
+      --muted:#475569;   /* Teks sekunder */
+      --bg:#f8fafc;      /* Latar */
+      --card:#ffffff;    /* Kartu */
+      --ok:#16a34a;      /* Hijau OK */
+      --warn:#b45309;    /* Cokelat peringatan */
+      --danger:#b91c1c;  /* Merah kesalahan */
+      --radius:18px;
+      --shadow:0 12px 28px rgba(2,8,23,.08);
+      --shadow-sm:0 6px 18px rgba(2,8,23,.06);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .container{max-width:1080px; margin-inline:auto; padding:28px 20px 64px}
+    header{position:sticky; top:0; z-index:20; backdrop-filter:saturate(180%) blur(8px); background:color-mix(in srgb, var(--bg) 80%, transparent); border-bottom:1px solid #e2e8f0}
+    header .inner{max-width:1080px; margin:auto; padding:14px 20px; display:flex; align-items:center; gap:16px}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{width:36px; height:36px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--primary), #2f7ed9); border-radius:12px; font-weight:700}
+    .title{font-weight:700; font-size:18px}
+
+    .hero{margin-top:28px; background:linear-gradient(180deg, #ffffff, #f1f5f9); border-radius:var(--radius); box-shadow:var(--shadow); padding:32px}
+    .hero h1{margin:0 0 6px 0; font-size:28px}
+    .hero p{margin:4px 0; color:var(--muted)}
+    .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+    .badge{background:#e2e8f0; color:#0f172a; border-radius:999px; padding:6px 12px; font-size:12px}
+
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .btn{appearance:none; border:none; padding:10px 14px; border-radius:12px; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; box-shadow:var(--shadow-sm)}
+    .btn.secondary{background:#0f172a}
+    .btn.ghost{background:#e2e8f0; color:#0f172a}
+
+    .grid{display:grid; grid-template-columns:1fr; gap:18px; margin-top:24px}
+    @media (min-width: 900px){ .grid{grid-template-columns: 1.1fr .9fr;} }
+
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+    .card h2{margin:0 0 10px 0; font-size:20px}
+    .card h3{margin:18px 0 8px; font-size:16px}
+    .meta{color:var(--muted); font-size:14px}
+    .list{margin:8px 0 0 0; padding-left:18px}
+
+    .steps{counter-reset: step}
+    .steps li{list-style:none; margin:14px 0; padding-left:46px; position:relative}
+    .steps li::before{counter-increment:step; content: counter(step) ""; position:absolute; left:0; top:0; width:32px; height:32px; display:grid; place-items:center; background:var(--primary); color:#fff; border-radius:10px; font-weight:700; box-shadow:var(--shadow-sm)}
+
+    .table-wrap{overflow:auto; border-radius:14px; border:1px solid #e2e8f0;}
+    table{width:100%; border-collapse:collapse; background:#fff}
+    th,td{padding:12px 14px; border-bottom:1px solid #e2e8f0; text-align:left}
+    th{background:#f1f5f9; font-size:14px}
+    tbody tr:hover{background:#f8fafc}
+
+    .search{display:flex; gap:10px; margin:10px 0}
+    .search input{flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:12px; background:#fff}
+
+    .checklist{display:grid; gap:10px}
+    .check{display:flex; align-items:flex-start; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px}
+    .check input{margin-top:3px}
+
+    .note{display:flex; gap:12px; padding:14px; border-radius:12px; background:#fff7ed; border:1px solid #fed7aa}
+    .note .icon{font-weight:800}
+
+    footer{margin-top:28px; color:var(--muted)}
+
+    /* Print styles */
+    @media print{
+      header, .toolbar{display:none}
+      .container{max-width:100%; padding:0}
+      .hero, .card{box-shadow:none; border:1px solid #e5e7eb; break-inside:avoid}
+      .grid{grid-template-columns:1fr}
+    }
+  .tocbtn.active{background:var(--primary) !important; color:#fff !important;}
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <div class="brand" aria-label="Identitas Situs">
+        <div class="logo" aria-hidden="true">B</div>
+        <div>
+          <div class="title">BPODT • Panduan Input Kode MAK</div>
+          <div class="meta">Versi 1.0 · Dibuat: 6 Nov 2025</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero" aria-labelledby="judul">
+      <h1 id="judul">Panduan Input Kode MAK yang Sesuai</h1>
+      <p>Tujuan: meningkatkan ketepatan input Kode Mata Anggaran Kegiatan (MAK) pada SPP/SPM dan LS Bendahara untuk menjaga akuntabilitas dan kualitas laporan keuangan.</p>
+      <div class="badges" role="list" aria-label="Kata kunci">
+        <span class="badge" role="listitem">EYD</span>
+        <span class="badge" role="listitem">SAKTI</span>
+        <span class="badge" role="listitem">DIPA/POK</span>
+        <span class="badge" role="listitem">Verifikasi</span>
+      </div>
+      <div class="toolbar" role="group" aria-label="Aksi cepat">
+        <button class="btn" onclick="window.print()" aria-label="Cetak atau simpan sebagai PDF">🖨️ Cetak / PDF</button>
+        <button class="btn ghost" id="expandAll" aria-label="Buka semua bagian">⬇️ Buka Semua</button>
+        <button class="btn ghost" id="collapseAll" aria-label="Tutup semua bagian">⬆️ Tutup Semua</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Daftar Isi Cepat">
+      <h2>📚 Daftar Isi Cepat</h2>
+      <div class="toc-buttons" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+        <a href="#sec1" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">1. Pengertian & Prinsip MAK</a>
+        <a href="#sec2" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">2. Tata Cara Input</a>
+        <a href="#sec3" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">3. Contoh Kode MAK</a>
+        <a href="#sec4" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">4. Checklist</a>
+        <a href="#sec5" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">5. Catatan Penting</a>
+        <a href="#sec6" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">6. Kontak</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Konten utama">
+      <article class="card">
+        <h2 id="sec1">1. Pengertian & Prinsip MAK</h2>
+        <details open>
+          <summary><strong>Pengertian MAK</strong></summary>
+          <p><strong>MAK (Mata Anggaran Kegiatan)</strong> adalah kode akun anggaran yang digunakan untuk <em>mengklasifikasikan jenis belanja</em> sesuai peruntukannya dalam rangka pelaksanaan anggaran.</p>
+        </details>
+        <details>
+          <summary><strong>Prinsip Dasar Pemilihan Kode MAK</strong></summary>
+          <ul class="list">
+            <li><strong>Sesuai output/objek belanja:</strong> pilih MAK yang paling merepresentasikan barang/jasa atau aktivitasnya.</li>
+            <li><strong>Tidak tumpang tindih:</strong> satu pengeluaran menggunakan satu MAK yang paling tepat.</li>
+            <li><strong>Mengacu DIPA/POK:</strong> gunakan hanya MAK yang tersedia pada kegiatan dimaksud.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>Dokumen yang Dibutuhkan</strong></summary>
+          <ul class="list">
+            <li>KAK/TOR/RAB kegiatan</li>
+            <li>Dokumen pendukung transaksi (nota, tiket, kontrak, undangan, dll.)</li>
+            <li>Daftar Kode MAK pada DIPA/POK BPODT</li>
+            <li>SOP verifikasi pembayaran</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h2 id="sec2">2. Tata Cara Input Kode MAK</h2>
+        <ol class="steps">
+          <li>
+            <strong>Identifikasi jenis pengeluaran</strong> — Apakah berupa <em>jasa</em>, <em>honor</em>, <em>barang</em>, atau <em>perjalanan dinas</em>?
+          </li>
+          <li>
+            <strong>Cocokkan dengan MAK di POK</strong> — Pastikan kode tersedia pada kegiatan yang sama.
+          </li>
+          <li>
+            <strong>Selaraskan uraian dengan MAK</strong> — Misal: honor narasumber → <code>522151 (Jasa Profesi)</code>.
+          </li>
+          <li>
+            <strong>Input konsisten di seluruh dokumen</strong> — Nota Dinas/Nominatif, Aplikasi <strong>SAKTI</strong>, SPP sampai SPM.
+          </li>
+          <li>
+            <strong>Verifikasi silang</strong> dengan verifikator/bendahara sebelum dikunci.
+          </li>
+          <li>
+            <strong>Kunci dokumen setelah valid</strong> untuk mencegah perubahan tanpa izin.
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="card" aria-label="Contoh Kode MAK yang Sering Dipakai">
+      <h2 id="sec3">3. Contoh MAK yang Paling Sering Digunakan</h2>
+      <div class="search" role="search">
+        <input id="filter" type="search" placeholder="Cari kode/nama akun/contoh penggunaan…" aria-label="Cari di tabel" />
+        <button class="btn secondary" id="clearFilter" aria-label="Bersihkan pencarian">Bersihkan</button>
+      </div>
+      <div class="table-wrap">
+        <table id="makTable" aria-describedby="tabel-keterangan">
+          <thead>
+            <tr>
+              <th style="width:120px">Kode MAK</th>
+              <th>Nama Akun</th>
+              <th>Contoh Penggunaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>524111</strong></td>
+              <td>Belanja Perjalanan Dinas Biasa</td>
+              <td>Tiket, transport, penginapan SDP</td>
+            </tr>
+            <tr>
+              <td><strong>521111</strong></td>
+              <td>Belanja Keperluan Perkantoran</td>
+              <td>ATK, kertas, tinta</td>
+            </tr>
+            <tr>
+              <td><strong>522141</strong></td>
+              <td>Belanja Sewa</td>
+              <td>Sewa tenda, sewa ruangan</td>
+            </tr>
+            <tr>
+              <td><strong>522151</strong></td>
+              <td>Belanja Jasa Profesi</td>
+              <td>Honor narasumber/tenaga ahli</td>
+            </tr>
+            <tr>
+              <td><strong>521213</strong></td>
+              <td>Belanja Honor Output Kegiatan</td>
+              <td>Honor panitia internal</td>
+            </tr>
+            <tr>
+              <td><strong>522191</strong></td>
+              <td>Belanja Jasa Lainnya</td>
+              <td>Konsumsi kegiatan/katering, jasa umum lainnya</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="tabel-keterangan" class="meta" style="margin-top:6px">Gunakan <strong>522191 (Jasa Lainnya)</strong> hanya jika tidak ada MAK yang lebih spesifik.</p>
+    </section>
+
+    <section class="card" aria-label="Checklist Verifikasi">
+      <h2 id="sec4">4. Checklist Verifikasi Kode MAK</h2>
+      <div class="checklist" role="group" aria-labelledby="clabel">
+        <label class="check"><input type="checkbox"/> MAK sesuai jenis belanja pada TOR/RAB</label>
+        <label class="check"><input type="checkbox"/> MAK tersedia pada POK kegiatan</label>
+        <label class="check"><input type="checkbox"/> Uraian kegiatan selaras dengan MAK yang dipilih</label>
+        <label class="check"><input type="checkbox"/> Bukti pendukung belanja lengkap dan sah</label>
+        <label class="check"><input type="checkbox"/> Input MAK di SAKTI sama dengan dokumen fisik</label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Catatan Penting">
+      <h2 id="sec5">5. Catatan Penting</h2>
+      <div class="note" role="note">
+        <div class="icon">⚠️</div>
+        <div>
+          <p style="margin:0 0 6px 0"><strong>Hindari kesalahan input MAK</strong> karena dapat mengakibatkan revisi, penundaan SPM, dan ketidaksesuaian laporan keuangan.</p>
+          <ul class="list" style="margin-top:6px">
+            <li>Selalu lakukan verifikasi silang sebelum SPM diterbitkan.</li>
+            <li>Untuk kasus ragu, konsultasikan dengan verifikator Divisi Keuangan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Kontak">
+      <h2 id="sec6">6. Kontak & Bantuan</h2>
+      <p><strong>Divisi Keuangan BPODT</strong><br>
+      Jl. Kapt. Pattimura No. 125, Kel. Darat, Kec. Medan Baru, Medan<br>
+      📍 Toba Caldera Resort, Sibisa, 22386</p>
+      <p>📧 <a href="mailto:info@bpodt.id">info@bpodt.id</a> &nbsp;·&nbsp; ☎️ (061) 450‑2908</p>
+      <p><a class="btn" href="https://wa.me/6281265305947" target="_blank">💬 Konsultasi via WhatsApp</a></p>
+      <p class="meta">Hubungi untuk konsultasi verifikasi pembebanan MAK dan kelengkapan dokumen pembayaran.</p>
+    </section>
+
+    <footer class="container" aria-label="Footer">
+      <p>© 2025 Badan Pelaksana Otorita Danau Toba (BPODT). Dibuat untuk kebutuhan internal sosialisasi dan peningkatan akurasi kode MAK.</p>
+      <p><a href="#top" class="meta">Kembali ke atas ↑</a></p>
+    </footer>
+  </main>
+
+  <script>
+    // Toggle all details
+    const expandAllBtn = document.getElementById('expandAll');
+    const collapseAllBtn = document.getElementById('collapseAll');
+
+    expandAllBtn?.addEventListener('click', ()=>{
+      document.querySelectorAll('details').forEach(d=> d.open = true);
+    });
+    collapseAllBtn?.addEventListener('click', ()=>{
+      document.querySelectorAll('details').forEach(d=> d.open = false);
+    });
+
+    // Table filter
+    const filterInput = document.getElementById('filter');
+    const clearFilter = document.getElementById('clearFilter');
+
+    function normalize(s){ return (s||'').toString().toLowerCase().normalize('NFKD'); }
+
+    function applyFilter(){
+      const q = normalize(filterInput.value);
+      const rows = document.querySelectorAll('#makTable tbody tr');
+      let visible = 0;
+      rows.forEach(tr=>{
+        const text = normalize(tr.innerText);
+        const show = text.includes(q);
+        tr.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      // Simple empty state
+      const tbody = document.querySelector('#makTable tbody');
+      let emptyRow = document.getElementById('emptyRow');
+      if(!visible){
+        if(!emptyRow){
+          emptyRow = document.createElement('tr');
+          emptyRow.id = 'emptyRow';
+          emptyRow.innerHTML = `<td colspan="3" style="color:#64748b">Tidak ada hasil yang cocok.</td>`;
+          tbody.appendChild(emptyRow);
+        }
+      } else if (emptyRow) {
+        emptyRow.remove();
+      }
+    }
+
+    filterInput?.addEventListener('input', applyFilter);
+    clearFilter?.addEventListener('click', ()=>{ filterInput.value=''; applyFilter(); filterInput.focus();});
+  // Highlight active TOC link
+const sections=[...document.querySelectorAll('#sec1,#sec2,#sec3,#sec4,#sec5,#sec6')];
+const tocLinks=[...document.querySelectorAll('.tocbtn')];
+function setActive(){
+  let index=sections.length-1;
+  for(let i=0;i<sections.length;i++){
+    if(sections[i].getBoundingClientRect().top>=0-120){ index=i; break; }
+  }
+  tocLinks.forEach(l=>l.classList.remove('active'));
+  if(tocLinks[index]) tocLinks[index].classList.add('active');
+}
+window.addEventListener('scroll',setActive);
+setActive();
+</script>
+</body>
+</html>
