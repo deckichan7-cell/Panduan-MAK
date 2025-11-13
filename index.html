@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Panduan Input Kode MAK — BPODT</title>
+  <title>Panduan Input Kode Akun MAK yang Sesuai — BPODT</title>
   <meta name="description" content="Panduan ringkas dan praktis untuk input Kode Mata Anggaran Kegiatan (MAK) yang sesuai di lingkungan BPODT." />
   <style>
     :root{
@@ -25,22 +25,55 @@
     a:hover{text-decoration:underline}
 
     .container{max-width:1080px; margin-inline:auto; padding:28px 20px 64px}
-    header{position:sticky; top:0; z-index:20; backdrop-filter:saturate(180%) blur(8px); background:color-mix(in srgb, var(--bg) 80%, transparent); border-bottom:1px solid #e2e8f0}
-    header .inner{max-width:1080px; margin:auto; padding:14px 20px; display:flex; align-items:center; gap:16px}
+    header{position:sticky; top:0; z-index:20; backdrop-filter:saturate(180%) blur(10px); background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid #e2e8f0}
+    header .inner{max-width:1080px; margin:auto; padding:12px 20px; display:flex; align-items:center; gap:16px}
     .brand{display:flex; align-items:center; gap:10px}
     .logo{width:36px; height:36px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--primary), #2f7ed9); border-radius:12px; font-weight:700}
-    .title{font-weight:700; font-size:18px}
+    .title{font-weight:700; font-size:17px}
+    .meta{color:var(--muted); font-size:12px}
 
-    .hero{margin-top:28px; background:linear-gradient(180deg, #ffffff, #f1f5f9); border-radius:var(--radius); box-shadow:var(--shadow); padding:32px}
-    .hero h1{margin:0 0 6px 0; font-size:28px}
-    .hero p{margin:4px 0; color:var(--muted)}
-    .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
-    .badge{background:#e2e8f0; color:#0f172a; border-radius:999px; padding:6px 12px; font-size:12px}
+    /* NAVBAR */
+    nav.navbar{
+      margin-left:auto;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      font-size:13px;
+    }
+    nav.navbar a{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+      color:var(--muted);
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    nav.navbar a:hover{
+      border-color:#cbd5e1;
+      background:#e2e8f0;
+      color:var(--ink);
+    }
+    nav.navbar a.primary-link{
+      background:var(--primary);
+      color:#fff;
+      border-color:transparent;
+      box-shadow:var(--shadow-sm);
+    }
+    nav.navbar a.primary-link:hover{
+      filter:brightness(.98);
+    }
 
-    .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
-    .btn{appearance:none; border:none; padding:10px 14px; border-radius:12px; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; box-shadow:var(--shadow-sm)}
-    .btn.secondary{background:#0f172a}
-    .btn.ghost{background:#e2e8f0; color:#0f172a}
+    .hero{margin-top:18px; background:linear-gradient(135deg, #1f4b82 0%, #0b2e55 55%, #1e293b 100%); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 24px; color:#e5f0ff}
+    .hero h1{margin:0 0 6px 0; font-size:26px; color:#f9fafb}
+    .hero p{margin:4px 0; color:#e2e8f0; max-width:720px}
+    .hero-sub{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; font-size:13px; color:#cbd5f5}
+    .badge{background:rgba(15,23,42,.28); color:#e5f0ff; border-radius:999px; padding:4px 10px; font-size:11px; border:1px solid rgba(148,163,184,.6)}
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{appearance:none; border:none; padding:9px 14px; border-radius:12px; background:#f9fafb; color:#0f172a; font-weight:600; cursor:pointer; box-shadow:var(--shadow-sm); font-size:13px; display:inline-flex; align-items:center; gap:6px}
+    .btn.primary{background:#16a34a; color:#f9fafb;}
+    .btn.ghost{background:rgba(15,23,42,.16); color:#e5e7eb; border:1px solid rgba(148,163,184,.7); box-shadow:none}
+    .btn.secondary{background:#0f172a; color:#f9fafb}
+    .btn-link{display:inline-flex; align-items:center; justify-content:center;}
 
     .grid{display:grid; grid-template-columns:1fr; gap:18px; margin-top:24px}
     @media (min-width: 900px){ .grid{grid-template-columns: 1.1fr .9fr;} }
@@ -48,40 +81,51 @@
     .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
     .card h2{margin:0 0 10px 0; font-size:20px}
     .card h3{margin:18px 0 8px; font-size:16px}
-    .meta{color:var(--muted); font-size:14px}
     .list{margin:8px 0 0 0; padding-left:18px}
-
-    .steps{counter-reset: step}
-    .steps li{list-style:none; margin:14px 0; padding-left:46px; position:relative}
-    .steps li::before{counter-increment:step; content: counter(step) ""; position:absolute; left:0; top:0; width:32px; height:32px; display:grid; place-items:center; background:var(--primary); color:#fff; border-radius:10px; font-weight:700; box-shadow:var(--shadow-sm)}
-
-    .table-wrap{overflow:auto; border-radius:14px; border:1px solid #e2e8f0;}
-    table{width:100%; border-collapse:collapse; background:#fff}
-    th,td{padding:12px 14px; border-bottom:1px solid #e2e8f0; text-align:left}
-    th{background:#f1f5f9; font-size:14px}
-    tbody tr:hover{background:#f8fafc}
-
-    .search{display:flex; gap:10px; margin:10px 0}
-    .search input{flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:12px; background:#fff}
-
-    .checklist{display:grid; gap:10px}
-    .check{display:flex; align-items:flex-start; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px}
-    .check input{margin-top:3px}
 
     .note{display:flex; gap:12px; padding:14px; border-radius:12px; background:#fff7ed; border:1px solid #fed7aa}
     .note .icon{font-weight:800}
 
-    footer{margin-top:28px; color:var(--muted)}
+    .toc-buttons{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .tocbtn{
+      padding:7px 12px;
+      border-radius:999px;
+      background:#e2e8f0;
+      color:var(--ink);
+      font-size:13px;
+      display:inline-block;
+      text-decoration:none;
+      border:1px solid transparent;
+    }
+    .tocbtn:hover{background:#cbd5e1;}
+    .tocbtn.active{background:var(--primary); color:#fff;}
 
-    /* Print styles */
+    .steps{counter-reset: step}
+    .steps li{list-style:none; margin:14px 0; padding-left:46px; position:relative; font-size:14px}
+    .steps li::before{counter-increment:step; content: counter(step) ""; position:absolute; left:0; top:0; width:30px; height:30px; display:grid; place-items:center; background:var(--primary); color:#fff; border-radius:10px; font-weight:700; box-shadow:var(--shadow-sm); font-size:14px}
+
+    .table-wrap{overflow:auto; border-radius:14px; border:1px solid #e2e8f0;}
+    table{width:100%; border-collapse:collapse; background:#fff}
+    th,td{padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:left; font-size:13px}
+    th{background:#f1f5f9; font-size:13px}
+    tbody tr:hover{background:#f8fafc}
+
+    .search{display:flex; gap:10px; margin:10px 0}
+    .search input{flex:1; padding:9px 11px; border:1px solid #cbd5e1; border-radius:12px; background:#fff; font-size:13px}
+
+    .checklist{display:grid; gap:10px}
+    .check{display:flex; align-items:flex-start; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px}
+    .check input{margin-top:3px}
+
+    footer{margin-top:28px; color:var(--muted); font-size:12px}
+
     @media print{
-      header, .toolbar{display:none}
+      header, .toolbar, .toc-buttons{display:none}
       .container{max-width:100%; padding:0}
       .hero, .card{box-shadow:none; border:1px solid #e5e7eb; break-inside:avoid}
       .grid{grid-template-columns:1fr}
     }
-  .tocbtn.active{background:var(--primary) !important; color:#fff !important;}
-</style>
+  </style>
 </head>
 <body>
   <header>
@@ -89,49 +133,81 @@
       <div class="brand" aria-label="Identitas Situs">
         <div class="logo" aria-hidden="true">B</div>
         <div>
-          <div class="title">BPODT • Panduan Input Kode MAK</div>
-          <div class="meta">Versi 1.0 · Dibuat: 6 Nov 2025</div>
+          <div class="title">BPODT • Panduan Input Kode Akun MAK yang Sesuai</div>
+          <div class="meta">Versi 1.0 · Dibuat: 6 Nov 2025 · Internal Divisi Keuangan</div>
         </div>
       </div>
+      <nav class="navbar" aria-label="Navigasi utama">
+        <a href="#top">Panduan MAK</a>
+        <a href="formulir.html" class="primary-link">Formulir Pengajuan</a>
+      </nav>
     </div>
   </header>
 
   <main class="container" id="top">
     <section class="hero" aria-labelledby="judul">
-      <h1 id="judul">Panduan Input Kode MAK yang Sesuai</h1>
-      <p>Tujuan: meningkatkan ketepatan input Kode Mata Anggaran Kegiatan (MAK) pada SPP/SPM dan LS Bendahara untuk menjaga akuntabilitas dan kualitas laporan keuangan.</p>
-      <div class="badges" role="list" aria-label="Kata kunci">
-        <span class="badge" role="listitem">EYD</span>
-        <span class="badge" role="listitem">SAKTI</span>
-        <span class="badge" role="listitem">DIPA/POK</span>
-        <span class="badge" role="listitem">Verifikasi</span>
+      <h1 id="judul">Panduan Input Kode Akun MAK yang Sesuai</h1>
+      <p>Dokumen ini membantu seluruh pegawai BPODT untuk memilih dan menginput Kode Mata Anggaran Kegiatan (MAK) secara tepat pada SPP/SPM dan LS Bendahara agar laporan keuangan akuntabel dan sesuai regulasi.</p>
+      <div class="hero-sub">
+        <span class="badge">Acuan: PMK 210/PMK.05/2022</span>
+        <span class="badge">KEP-331/PB/2021 (BAS)</span>
+        <span class="badge">SOP BPODT No. 04/DKUKP/2023</span>
       </div>
       <div class="toolbar" role="group" aria-label="Aksi cepat">
-        <button class="btn" onclick="window.print()" aria-label="Cetak atau simpan sebagai PDF">🖨️ Cetak / PDF</button>
+        <button class="btn primary" onclick="window.print()" aria-label="Cetak atau simpan sebagai PDF">🖨️ Cetak / Simpan PDF</button>
         <button class="btn ghost" id="expandAll" aria-label="Buka semua bagian">⬇️ Buka Semua</button>
         <button class="btn ghost" id="collapseAll" aria-label="Tutup semua bagian">⬆️ Tutup Semua</button>
+        <a href="formulir.html" class="btn secondary btn-link" aria-label="Buka Formulir Pengajuan Anggaran dan Pembayaran Tagihan">
+          📄 Buka Formulir Pengajuan
+        </a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Catatan Penting">
+      <h2 id="notes">Catatan Penting</h2>
+      <div class="note" role="note">
+        <div class="icon">⚠️</div>
+        <div>
+          <p style="margin:0 0 6px 0"><strong>Hindari kesalahan input MAK</strong> karena dapat mengakibatkan revisi, penundaan SPM, dan ketidaksesuaian laporan keuangan.</p>
+          <ul class="list" style="margin-top:6px">
+            <li>Selalu lakukan verifikasi silang sebelum SPM diterbitkan.</li>
+            <li>Untuk kasus ragu, konsultasikan dengan verifikator Divisi Keuangan.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="card" aria-label="Daftar Isi Cepat">
       <h2>📚 Daftar Isi Cepat</h2>
-      <div class="toc-buttons" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
-        <a href="#sec1" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">1. Pengertian & Prinsip MAK</a>
-        <a href="#sec2" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">2. Tata Cara Input</a>
-        <a href="#sec3" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">3. Contoh Kode MAK</a>
-        <a href="#sec4" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">4. Checklist</a>
-        <a href="#sec5" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">5. Catatan Penting</a>
-        <a href="#sec6" class="tocbtn" style="padding:8px 14px; border-radius:10px; background:#e2e8f0; color:var(--ink); font-size:14px; display:inline-block;">6. Kontak</a>
+      <div class="toc-buttons">
+        <a href="#sec1" class="tocbtn">1. Dasar Hukum Ringkas</a>
+        <a href="#sec2" class="tocbtn">2. Pengertian & Prinsip MAK</a>
+        <a href="#sec3" class="tocbtn">3. Tata Cara Input</a>
+        <a href="#sec4" class="tocbtn">4. Contoh Kode MAK</a>
+        <a href="#sec5" class="tocbtn">5. Checklist Verifikasi</a>
+        <a href="#sec6" class="tocbtn">6. Kontak & Bantuan</a>
+        <a href="formulir.html" class="tocbtn">7. Formulir Pengajuan Anggaran</a>
       </div>
+    </section>
+
+    <section class="card" aria-label="Dasar Hukum Ringkas">
+      <h2 id="sec1">1. Dasar Hukum Ringkas</h2>
+      <ul class="list">
+        <li><strong>UU No. 17 Tahun 2003</strong> tentang <em>Keuangan Negara</em>.</li>
+        <li><strong>PMK No. 210/PMK.05/2022</strong> tentang <em>Tata Cara Pembayaran dalam Rangka Pelaksanaan APBN</em>.</li>
+        <li><strong>Keputusan Dirjen Perbendaharaan No. KEP-331/PB/2021</strong> tentang <em>Kodefikasi Segmen Akun pada Bagan Akun Standar</em>.</li>
+        <li><strong>SOP BPODT No. 04/2023</strong> — <em>Prosedur Pembayaran LS Bendahara (Rupiah Murni)</em>.</li>
+      </ul>
     </section>
 
     <section class="grid" aria-label="Konten utama">
       <article class="card">
-        <h2 id="sec1">1. Pengertian & Prinsip MAK</h2>
+        <h2 id="sec2">2. Pengertian & Prinsip MAK</h2>
         <details open>
           <summary><strong>Pengertian MAK</strong></summary>
           <p><strong>MAK (Mata Anggaran Kegiatan)</strong> adalah kode akun anggaran yang digunakan untuk <em>mengklasifikasikan jenis belanja</em> sesuai peruntukannya dalam rangka pelaksanaan anggaran.</p>
         </details>
+        <p style="margin-top:8px;"><strong>BAS (Bagan Akun Standar)</strong> adalah sistem klasifikasi akun yang ditetapkan oleh Kementerian Keuangan untuk menyusun, melaksanakan, dan mempertanggungjawabkan anggaran serta laporan keuangan pemerintah agar seragam, konsisten, dan terintegrasi di seluruh Kementerian/Lembaga.</p>
         <details>
           <summary><strong>Prinsip Dasar Pemilihan Kode MAK</strong></summary>
           <ul class="list">
@@ -152,7 +228,7 @@
       </article>
 
       <article class="card">
-        <h2 id="sec2">2. Tata Cara Input Kode MAK</h2>
+        <h2 id="sec3">3. Tata Cara Input Kode MAK</h2>
         <ol class="steps">
           <li>
             <strong>Identifikasi jenis pengeluaran</strong> — Apakah berupa <em>jasa</em>, <em>honor</em>, <em>barang</em>, atau <em>perjalanan dinas</em>?
@@ -164,8 +240,7 @@
             <strong>Selaraskan uraian dengan MAK</strong> — Misal: honor narasumber → <code>522151 (Jasa Profesi)</code>.
           </li>
           <li>
-            <strong>Input konsisten di seluruh dokumen</strong> — Nota Dinas/Nominatif, Aplikasi <strong>SAKTI</strong>, SPP sampai SPM.
-          </li>
+            <strong>Input konsisten di seluruh dokumen</strong> — Nota Dinas/Nominatif, aplikasi <strong>SAKTI</strong>, SPP sampai SPM.</li>
           <li>
             <strong>Verifikasi silang</strong> dengan verifikator/bendahara sebelum dikunci.
           </li>
@@ -177,10 +252,10 @@
     </section>
 
     <section class="card" aria-label="Contoh Kode MAK yang Sering Dipakai">
-      <h2 id="sec3">3. Contoh MAK yang Paling Sering Digunakan</h2>
+      <h2 id="sec4">4. Contoh Kode MAK</h2>
       <div class="search" role="search">
         <input id="filter" type="search" placeholder="Cari kode/nama akun/contoh penggunaan…" aria-label="Cari di tabel" />
-        <button class="btn secondary" id="clearFilter" aria-label="Bersihkan pencarian">Bersihkan</button>
+        <button class="btn" id="clearFilter" aria-label="Bersihkan pencarian">Bersihkan</button>
       </div>
       <div class="table-wrap">
         <table id="makTable" aria-describedby="tabel-keterangan">
@@ -198,14 +273,104 @@
               <td>Tiket, transport, penginapan SDP</td>
             </tr>
             <tr>
+              <td><strong>524113</strong></td>
+              <td>Belanja Perjalanan Dinas Dalam Kota</td>
+              <td>SPD dalam kota, transport lokal</td>
+            </tr>
+            <tr>
+              <td><strong>524114</strong></td>
+              <td>Belanja Perjalanan Dinas Paket Meeting Dalam Kota</td>
+              <td>Meeting dalam kota (paket)</td>
+            </tr>
+            <tr>
+              <td><strong>524119</strong></td>
+              <td>Belanja Perjalanan Dinas Paket Meeting Luar Kota</td>
+              <td>Meeting luar kota (paket)</td>
+            </tr>
+            <tr>
+              <td><strong>524211</strong></td>
+              <td>Belanja Perjalanan Dinas Biasa-Luar Negeri</td>
+              <td>SPD LN sesuai ketentuan</td>
+            </tr>
+            <tr>
+              <td><strong>511129</strong></td>
+              <td>Belanja Uang Makan PNS</td>
+              <td>Uang makan PNS sesuai daftar hadir</td>
+            </tr>
+            <tr>
+              <td><strong>512111</strong></td>
+              <td>Belanja Uang Honor Tetap</td>
+              <td>Honorarium rutin pegawai non-PNS</td>
+            </tr>
+            <tr>
+              <td><strong>512211</strong></td>
+              <td>Belanja Uang Lembur</td>
+              <td>Pembayaran lembur sesuai SK & daftar</td>
+            </tr>
+            <tr>
               <td><strong>521111</strong></td>
               <td>Belanja Keperluan Perkantoran</td>
-              <td>ATK, kertas, tinta</td>
+              <td>ATK, kertas, tinta, kebutuhan kantor</td>
+            </tr>
+            <tr>
+              <td><strong>521115</strong></td>
+              <td>Belanja Honor Operasional Satuan Kerja</td>
+              <td>Honor operasional satker</td>
+            </tr>
+            <tr>
+              <td><strong>521211</strong></td>
+              <td>Belanja Bahan</td>
+              <td>Bahan habis pakai non-ATK, spanduk</td>
+            </tr>
+            <tr>
+              <td><strong>521213</strong></td>
+              <td>Belanja Honor Output Kegiatan</td>
+              <td>Honor panitia/internal kegiatan</td>
+            </tr>
+            <tr>
+              <td><strong>521219</strong></td>
+              <td>Belanja Barang Non Operasional Lainnya</td>
+              <td>Barang non-operasional spesifik</td>
+            </tr>
+            <tr>
+              <td><strong>521811</strong></td>
+              <td>Belanja Barang Persediaan Barang Konsumsi</td>
+              <td>Air mineral, snack persediaan</td>
+            </tr>
+            <tr>
+              <td><strong>522111</strong></td>
+              <td>Belanja Langganan Listrik</td>
+              <td>Pembayaran listrik kantor</td>
+            </tr>
+            <tr>
+              <td><strong>522112</strong></td>
+              <td>Belanja Langganan Telepon</td>
+              <td>Telepon, pulsa pascabayar</td>
+            </tr>
+            <tr>
+              <td><strong>522113</strong></td>
+              <td>Belanja Langganan Air</td>
+              <td>Pembayaran PDAM</td>
+            </tr>
+            <tr>
+              <td><strong>522119</strong></td>
+              <td>Belanja Langganan Daya dan Jasa Lainnya</td>
+              <td>Internet, domain/hosting</td>
+            </tr>
+            <tr>
+              <td><strong>522121</strong></td>
+              <td>Belanja Jasa Pos dan Giro</td>
+              <td>Pengiriman dokumen/pos</td>
+            </tr>
+            <tr>
+              <td><strong>522131</strong></td>
+              <td>Belanja Jasa Konsultan</td>
+              <td>Konsultan kegiatan/penyusunan dokumen</td>
             </tr>
             <tr>
               <td><strong>522141</strong></td>
               <td>Belanja Sewa</td>
-              <td>Sewa tenda, sewa ruangan</td>
+              <td>Sewa tenda, sewa ruangan, sewa kendaraan</td>
             </tr>
             <tr>
               <td><strong>522151</strong></td>
@@ -213,23 +378,91 @@
               <td>Honor narasumber/tenaga ahli</td>
             </tr>
             <tr>
-              <td><strong>521213</strong></td>
-              <td>Belanja Honor Output Kegiatan</td>
-              <td>Honor panitia internal</td>
-            </tr>
-            <tr>
               <td><strong>522191</strong></td>
               <td>Belanja Jasa Lainnya</td>
-              <td>Konsumsi kegiatan/katering, jasa umum lainnya</td>
+              <td>Konsumsi, jasa umum lainnya (KI)</td>
+            </tr>
+            <tr>
+              <td><strong>523111</strong></td>
+              <td>Belanja Pemeliharaan Gedung dan Bangunan</td>
+              <td>Perbaikan ringan gedung</td>
+            </tr>
+            <tr>
+              <td><strong>523121</strong></td>
+              <td>Belanja Pemeliharaan Peralatan dan Mesin</td>
+              <td>Servis printer/kendaraan ringan</td>
+            </tr>
+            <tr>
+              <td><strong>523131</strong></td>
+              <td>Belanja Pemeliharaan Jalan dan Jembatan</td>
+              <td>Pemeliharaan akses jalan</td>
+            </tr>
+            <tr>
+              <td><strong>531111</strong></td>
+              <td>Belanja Modal Tanah</td>
+              <td>Pembelian/pengadaan tanah</td>
+            </tr>
+            <tr>
+              <td><strong>532111</strong></td>
+              <td>Belanja Modal Peralatan dan Mesin</td>
+              <td>Pengadaan laptop, printer, mesin</td>
+            </tr>
+            <tr>
+              <td><strong>533111</strong></td>
+              <td>Belanja Modal Gedung dan Bangunan</td>
+              <td>Pembangunan/renovasi memenuhi kapitalisasi</td>
+            </tr>
+            <tr>
+              <td><strong>534121</strong></td>
+              <td>Belanja Modal Irigasi</td>
+              <td>Pembangunan/peningkatan irigasi</td>
+            </tr>
+            <tr>
+              <td><strong>534131</strong></td>
+              <td>Belanja Modal Jaringan</td>
+              <td>Pembangunan jaringan/utilitas</td>
+            </tr>
+            <tr>
+              <td><strong>525112</strong></td>
+              <td>Belanja Barang</td>
+              <td>Gunakan sesuai POK & BAS (cek kebutuhan khusus)</td>
+            </tr>
+            <tr>
+              <td><strong>525113</strong></td>
+              <td>Belanja Jasa</td>
+              <td>Gunakan sesuai POK & BAS (cek kebutuhan khusus)</td>
+            </tr>
+            <tr>
+              <td><strong>525115</strong></td>
+              <td>Belanja Perjalanan</td>
+              <td>Gunakan sesuai POK & BAS (cek kebutuhan khusus)</td>
+            </tr>
+            <tr>
+              <td><strong>525127</strong></td>
+              <td>Belanja Barang Persediaan Barang dalam Proses unit</td>
+              <td>Gunakan sesuai POK & BAS</td>
+            </tr>
+            <tr>
+              <td><strong>537114</strong></td>
+              <td>Belanja Modal, Jalan, Irigasi dan Jaringan</td>
+              <td>Pastikan refer ke BAS terbaru</td>
+            </tr>
+            <tr>
+              <td><strong>525125</strong></td>
+              <td>Belanja Barang Persediaan untuk Dijual/Diserahkan kepada Masyarakat - BLU</td>
+              <td></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p id="tabel-keterangan" class="meta" style="margin-top:6px">Gunakan <strong>522191 (Jasa Lainnya)</strong> hanya jika tidak ada MAK yang lebih spesifik.</p>
+      <p id="tabel-keterangan" class="meta" style="margin-top:6px">
+        Gunakan <strong>522191 (Jasa Lainnya)</strong> hanya jika tidak ada MAK yang lebih spesifik.
+        <strong>Untuk Kode 525xxx dan 537xxx merupakan MAK khusus untuk anggaran bersumber dari pendapatan BLU.</strong>
+      </p>
     </section>
 
     <section class="card" aria-label="Checklist Verifikasi">
-      <h2 id="sec4">4. Checklist Verifikasi Kode MAK</h2>
+      <h2 id="sec5">5. Checklist Verifikasi MAK</h2>
       <div class="checklist" role="group" aria-labelledby="clabel">
         <label class="check"><input type="checkbox"/> MAK sesuai jenis belanja pada TOR/RAB</label>
         <label class="check"><input type="checkbox"/> MAK tersedia pada POK kegiatan</label>
@@ -239,38 +472,24 @@
       </div>
     </section>
 
-    <section class="card" aria-label="Catatan Penting">
-      <h2 id="sec5">5. Catatan Penting</h2>
-      <div class="note" role="note">
-        <div class="icon">⚠️</div>
-        <div>
-          <p style="margin:0 0 6px 0"><strong>Hindari kesalahan input MAK</strong> karena dapat mengakibatkan revisi, penundaan SPM, dan ketidaksesuaian laporan keuangan.</p>
-          <ul class="list" style="margin-top:6px">
-            <li>Selalu lakukan verifikasi silang sebelum SPM diterbitkan.</li>
-            <li>Untuk kasus ragu, konsultasikan dengan verifikator Divisi Keuangan.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <section class="card" aria-label="Kontak">
       <h2 id="sec6">6. Kontak & Bantuan</h2>
       <p><strong>Divisi Keuangan BPODT</strong><br>
       Jl. Kapt. Pattimura No. 125, Kel. Darat, Kec. Medan Baru, Medan<br>
       📍 Toba Caldera Resort, Sibisa, 22386</p>
-      <p>📧 <a href="mailto:info@bpodt.id">info@bpodt.id</a> &nbsp;·&nbsp; ☎️ (061) 450‑2908</p>
-      <p><a class="btn" href="https://wa.me/6281265305947" target="_blank">💬 Konsultasi via WhatsApp</a></p>
+      <p>📧 <a href="mailto:info@bpodt.id">info@bpodt.id</a> &nbsp;·&nbsp; ☎️ (061) 450-2908</p>
+      <p><a class="btn secondary btn-link" href="https://wa.me/6281265305947" target="_blank">💬 Konsultasi via WhatsApp</a></p>
       <p class="meta">Hubungi untuk konsultasi verifikasi pembebanan MAK dan kelengkapan dokumen pembayaran.</p>
     </section>
 
     <footer class="container" aria-label="Footer">
-      <p>© 2025 Badan Pelaksana Otorita Danau Toba (BPODT). Dibuat untuk kebutuhan internal sosialisasi dan peningkatan akurasi kode MAK.</p>
+      <p>© 2025 Badan Pelaksana Otorita Danau Toba (BPODT). Dokumen ini dibuat untuk kebutuhan internal sosialisasi dan peningkatan akurasi kode MAK.</p>
+      <p><strong>BAS (Bagan Akun Standar)</strong> adalah sistem klasifikasi akun yang ditetapkan oleh Kementerian Keuangan untuk menyusun, melaksanakan, dan mempertanggungjawabkan anggaran serta laporan keuangan pemerintah agar seragam, konsisten, dan terintegrasi di seluruh Kementerian/Lembaga.</p>
       <p><a href="#top" class="meta">Kembali ke atas ↑</a></p>
     </footer>
   </main>
 
   <script>
-    // Toggle all details
     const expandAllBtn = document.getElementById('expandAll');
     const collapseAllBtn = document.getElementById('collapseAll');
 
@@ -281,7 +500,6 @@
       document.querySelectorAll('details').forEach(d=> d.open = false);
     });
 
-    // Table filter
     const filterInput = document.getElementById('filter');
     const clearFilter = document.getElementById('clearFilter');
 
@@ -297,7 +515,6 @@
         tr.style.display = show ? '' : 'none';
         if(show) visible++;
       });
-      // Simple empty state
       const tbody = document.querySelector('#makTable tbody');
       let emptyRow = document.getElementById('emptyRow');
       if(!visible){
@@ -314,19 +531,19 @@
 
     filterInput?.addEventListener('input', applyFilter);
     clearFilter?.addEventListener('click', ()=>{ filterInput.value=''; applyFilter(); filterInput.focus();});
-  // Highlight active TOC link
-const sections=[...document.querySelectorAll('#sec1,#sec2,#sec3,#sec4,#sec5,#sec6')];
-const tocLinks=[...document.querySelectorAll('.tocbtn')];
-function setActive(){
-  let index=sections.length-1;
-  for(let i=0;i<sections.length;i++){
-    if(sections[i].getBoundingClientRect().top>=0-120){ index=i; break; }
-  }
-  tocLinks.forEach(l=>l.classList.remove('active'));
-  if(tocLinks[index]) tocLinks[index].classList.add('active');
-}
-window.addEventListener('scroll',setActive);
-setActive();
-</script>
+
+    const sections=[...document.querySelectorAll('#sec1,#sec2,#sec3,#sec4,#sec5,#sec6')];
+    const tocLinks=[...document.querySelectorAll('.tocbtn')].filter(l => !l.getAttribute('href')?.endsWith('.html'));
+    function setActive(){
+      let index=sections.length-1;
+      for(let i=0;i<sections.length;i++){
+        if(sections[i].getBoundingClientRect().top>=0-120){ index=i; break; }
+      }
+      tocLinks.forEach(l=>l.classList.remove('active'));
+      if(tocLinks[index]) tocLinks[index].classList.add('active');
+    }
+    window.addEventListener('scroll',setActive);
+    setActive();
+  </script>
 </body>
 </html>
